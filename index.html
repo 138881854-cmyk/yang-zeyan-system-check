@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>杨泽言三套系统自检</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f0ea;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Helvetica Neue',Arial,sans-serif}.app{max-width:430px;margin:0 auto;min-height:100vh;background:#fffdf8}.hero{padding:28px 20px 20px;background:#f7f3ea;border-bottom:1px solid #e2dccf}.kicker{margin:0 0 10px;color:#8c6d2f;font-size:12px;letter-spacing:1.8px;font-weight:800}.hero h1{margin:0 0 12px;font-size:28px;line-height:1.18;letter-spacing:0}.hero p{margin:0;color:#4a4843;font-size:15px;line-height:1.75}.content{padding:18px 16px 96px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.tab{border:1px solid #e2dccf;background:#fff;border-radius:999px;padding:10px 8px;color:#5c554a;font-size:14px}.tab.active{background:#1e2528;color:#fff;border-color:#1e2528}.card{border:1px solid #e2dccf;border-radius:22px;background:#fff;padding:16px 14px;box-shadow:0 16px 46px rgba(62,48,22,.08)}.group-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.group-title h2{margin:0;font-size:19px;line-height:1.35}.score{flex:0 0 auto;border-radius:999px;background:#f8f1e4;color:#8c6d2f;padding:6px 10px;font-weight:800;font-size:13px}.q{padding:14px 0;border-top:1px solid #eee6d8}.q:first-of-type{border-top:0}.q p{margin:0 0 10px;font-size:15px;line-height:1.55;color:#252525}.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.opt{border:1px solid #e4dccf;background:#fff;border-radius:12px;padding:10px 6px;min-height:42px;font-size:13px;color:#4d463c}.opt.active{background:#b9974f;color:#fff;border-color:#b9974f;font-weight:800}.leadbox{margin-top:14px;padding:16px 14px;border-radius:20px;background:#f7f3ea;border:1px solid #e2dccf}.leadbox label{display:block;margin:0 0 8px;color:#5a5042;font-size:13px;font-weight:800}.leadbox input{width:100%;border:1px solid #d9ccb8;border-radius:14px;padding:13px 12px;font-size:16px;background:#fff}.result{display:none;margin-top:14px;padding:16px 14px;border-radius:20px;background:#211c15;color:#fff}.result h3{margin:0 0 8px;font-size:18px}.result p{margin:0;color:#f2eadc;font-size:14px;line-height:1.7}.bar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(255,253,248,.94);backdrop-filter:blur(10px);border-top:1px solid #e2dccf;padding:12px 16px 16px}.primary{width:100%;border:0;border-radius:999px;background:#1e2528;color:#fff;padding:14px 16px;font-size:16px;font-weight:800}.primary:disabled{background:#bbb3a7}.micro{margin:10px 0 0;color:#7c7264;text-align:center;font-size:12px;line-height:1.45}@media(max-width:360px){.hero h1{font-size:25px}.opt{font-size:12px;padding-left:4px;padding-right:4px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <section class="hero">
+    <p class="kicker">YANG ZEYAN SYSTEM</p>
+    <h1>三套系统自检</h1>
+    <p>点选对号，留下微信，查看你现在最该先修哪套系统。</p>
+  </section>
+  <section class="content">
+    <div class="tabs">
+      <button class="tab active" data-tab="cognition">认知</button>
+      <button class="tab" data-tab="health">健康</button>
+      <button class="tab" data-tab="wealth">财富</button>
+    </div>
+    <section class="card">
+      <div class="group-title"><h2 id="groupName">认知系统</h2><span class="score" id="score">0 / 12</span></div>
+      <div id="questions"></div>
+    </section>
+    <section class="leadbox">
+      <label for="wechat">微信号</label>
+      <input id="wechat" placeholder="用于接收你的系统建议">
+    </section>
+    <section class="result" id="result">
+      <h3 id="resultTitle">先完成自检</h3>
+      <p id="resultText"></p>
+    </section>
+  </section>
+  <div class="bar">
+    <button class="primary" id="submit">查看结果</button>
+    <p class="micro">也可以在公众号私信或评论区回复系统。</p>
+  </div>
+</main>
+<script>
+const data={
+  cognition:{name:'认知系统',items:['我每天能控制短视频和碎片信息的时间','我知道自己最近 30 天最重要的学习主题','我能把读到的东西转成自己的判断或行动','我每周至少输出一次观点、笔记或内容','别人能说出我擅长什么、关注什么','我有固定复盘，不靠情绪决定下一步']},
+  health:{name:'健康系统',items:['我最近 7 天睡眠基本稳定','我每天有至少 20 分钟走路、拉伸或运动','我知道哪些饮食或作息会拖垮我的状态','我不会长期靠硬扛透支身体完成工作','我每周至少有一次主动恢复时间','我把健康当成资产，而不是有空再管的事']},
+  wealth:{name:'财富系统',items:['我清楚自己每月钱流向哪里','我不会因为焦虑随便投资、创业或换方向','我有一项正在打磨的可变现能力','我能区分机会、诱惑和情绪冲动','我的关系不会持续消耗赚钱和成长的精力','我每周会看一次收入、支出、行动结果']}
+};
+const state={active:'cognition',answers:{cognition:Array(6).fill(null),health:Array(6).fill(null),wealth:Array(6).fill(null)}};
+const labels=['没有','偶尔','稳定'];
+function render(){
+  document.getElementById('groupName').textContent=data[state.active].name;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.active));
+  const box=document.getElementById('questions');
+  box.innerHTML=data[state.active].items.map((q,i)=>'<div class="q"><p>'+q+'</p><div class="opts">'+labels.map((l,v)=>'<button class="opt '+(state.answers[state.active][i]===v?'active':'')+'" data-i="'+i+'" data-v="'+v+'">'+(state.answers[state.active][i]===v?'✓ ':'')+l+'</button>').join('')+'</div></div>').join('');
+  box.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{state.answers[state.active][Number(btn.dataset.i)]=Number(btn.dataset.v);render();});
+  const sum=state.answers[state.active].reduce((a,b)=>a+(b||0),0);
+  document.getElementById('score').textContent=sum+' / 12';
+}
+document.querySelectorAll('.tab').forEach(btn=>btn.onclick=()=>{state.active=btn.dataset.tab;render();});
+document.getElementById('submit').onclick=()=>{
+  const wx=document.getElementById('wechat').value.trim();
+  const totals=Object.entries(state.answers).map(([k,arr])=>({k,score:arr.reduce((a,b)=>a+(b||0),0),done:arr.every(x=>x!==null)}));
+  const result=document.getElementById('result');
+  if(!wx){result.style.display='block';document.getElementById('resultTitle').textContent='先留下微信';document.getElementById('resultText').textContent='结果页会用于后续私域收数，这里先用原型演示。';return;}
+  const weak=totals.slice().sort((a,b)=>a.score-b.score)[0];
+  const names={cognition:'认知系统',health:'健康系统',wealth:'财富系统'};
+  result.style.display='block';
+  document.getElementById('resultTitle').textContent='先修 '+names[weak.k];
+  document.getElementById('resultText').textContent='你的当前最低分是 '+weak.score+' 分。先不要三套一起改，选一个最小动作连续做 7 天。完整建议可以在公众号回复系统领取。';
+};
+render();
+</script>
+</body>
+</html>
